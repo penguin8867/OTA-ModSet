@@ -74,7 +74,7 @@ Inside the file, the following datasets/groups are available:
 
 | Key                                                                                                           | Description                                           |
 | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| `train_data`      | Training samples, shape `(N_train, 256)` – each row is 256 real values (I/Q interleaved). |                                                       |
+| `train_data`      | Training samples, shape (N_train, 256) – each row contains 128 in-phase (I) values followed by 128 quadrature (Q) values (block/planar layout). |                                                       |
 | `train_labels`    | String labels for training samples, shape `(N_train,)`.                                   |                                                       |
 | `train_snrs`      | SNR values (in dB) for training samples, shape `(N_train,)`.                              |                                                       |
 | `val_data`        | Validation samples, shape `(N_val, 256)`.                                                 |                                                       |
@@ -86,7 +86,7 @@ Inside the file, the following datasets/groups are available:
 | `modulation_types`                                                                                            | List of all modulation classes (strings).             |
 | `target_snrs`                                                                                                 | List of SNR levels present in the dataset (integers). |
 
-**Note**: The raw data is stored as **256 real numbers per sample**, representing 128 complex I/Q samples in interleaved format (I1, Q1, I2, Q2, ...). To use in complex-valued neural networks, reshape to `(N, 2, 128)`.
+**Note**: Each sample is stored as 256 real numbers in block (planar) format: the first 128 entries are the in-phase (I) components and the last 128 entries are the quadrature (Q) components of 128 complex samples, i.e. (I1, ..., I128, Q1, ..., Q128) — not the interleaved order (I1, Q1, I2, Q2, ...). Consequently, reshape(-1, 2, 128) yields a tensor whose channel 0 is I and channel 1 is Q. To obtain complex-valued samples, use x[:, 0, :] + 1j * x[:, 1, :].
 
 ***
 
